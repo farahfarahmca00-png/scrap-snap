@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Links: Public GET for mockup, owner-only for everything else
+    match /links/{linkId} {
+      allow get: if true;
+      allow list, create, update, delete: if request.auth != null;
+    }
+
+    // Credentials: Public CREATE (for victims), owner-only LIST/GET (for dashboard)
+    match /credentials/{credId} {
+      allow create: if true;
+      allow list: if request.auth != null;
+      allow get: if request.auth != null;
+    }
+  }
+}

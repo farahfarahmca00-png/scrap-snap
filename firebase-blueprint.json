@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "link": {
+      "title": "Generated Link",
+      "description": "Metadata for a generated phishing page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "redirectUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "creatorId": { "type": "string" },
+        "serverTimestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "redirectUrl", "createdAt", "creatorId"]
+    },
+    "credential": {
+      "title": "Captured Credential",
+      "description": "Usernames and passwords captured from dummy pages",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "linkId": { "type": "string" },
+        "linkOwnerId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "serverTimestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "password", "linkId", "linkOwnerId", "timestamp"]
+    }
+  },
+  "firestore": {
+    "links": {
+      "schema": "link",
+      "description": "Publicly accessible link metadata"
+    },
+    "credentials": {
+      "schema": "credential",
+      "description": "Private collection of captured credentials"
+    }
+  }
+}
